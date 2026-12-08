@@ -574,7 +574,7 @@ window.KUDOS_EXAMPLES = {
       summary: 'Each server’s firewall has been configured to only accept inbound and outbound expected packets as requested.',
       sections: {
         linux: { text: 'The {{linux_example}} box is configured with an iptables firewall. This firewall restricts both inbound and outbound traffic to only what is necessary for critical business services to function, namely [[inbound ports]] inbound and [[outbound services]] outbound.', screenshots: ['List of firewall rules on {{linux_example}}'] },
-        windows: { text: 'We chose to use Windows Defender Firewall for our Windows servers because it comes integrated with Windows. It is easy to configure inbound/outbound rules using the GUI or PowerShell. This specific server, our {{windows_example}}, explicitly blocks anything that isn’t [[allowed services]].', screenshots: ['Firewall rules on {{windows_example}}'] },
+        windows: { text: 'We chose to use Windows Defender Firewall for our Windows servers because it comes integrated with Windows. It is easy to configure inbound/outbound rules using the GUI or PowerShell. This specific server, our {{windows_example}}, explicitly blocks anything that isn’t [[allowed services]].', screenshots: ['Inbound rules on {{windows_example}}', 'Outbound rules on {{windows_example}}'] },
       },
     },
   },
@@ -582,16 +582,16 @@ window.KUDOS_EXAMPLES = {
   'endpoint-protection/open-source': {
     example: {
       label: 'Check the playbook before using.',
-      vars: { linux_tool: 'ClamAV', windows_tool: 'Windows Defender' },
-      summary: 'This document outlines our decision to use ClamAV and Windows Defender as our chosen Anti-malware and Anti-Virus solution. These tools have been implemented on each of the Linux and Windows devices respectively.',
+      vars: { linux_tool: 'ClamAV', windows_tool: 'ClamWin' },
+      summary: 'This document outlines our decision to use and successful implementation of ClamAV and ClamWin as our chosen Anti-malware and Anti-Virus solutions. These tools have been implemented on each of the Linux and Windows devices respectively.',
       sections: {
         linux: { text: 'We decided to use ClamAV as our Anti-malware solution for our Linux devices as it effectively scans all files in a specified directory and compares them against known malware variants to identify malicious or infected files that match known malware patterns. We installed ClamAV on each of the company devices and did a sample run on the current directory to show that it operates successfully. After installation was completed, we likewise created a CronJob to run the clamscans every 15 minutes. This ensures that our devices are consistently monitoring their file systems to identify malicious files and remain secure.' },
-        windows: { text: 'Windows Defender is pre-installed on all Windows Workstations and Servers and is an effective Anti-Malware and Anti-Virus solution. Windows Defender runs consistent file scans on the device’s most important directories and has options to scan all files on the system for suspicious patterns. Windows Defender works with the Windows Defender advanced firewall to block incoming malicious traffic and malicious files that are being transmitted to the device. Ensuring Windows Defender is installed and running on each Windows device is an essential step to securing our networks and devices. Windows Defender likewise informs the user if any malicious files are identified.' },
+        windows: { text: 'We decided to use ClamWin as our Anti-malware solution for our Windows devices as it effectively scans all files in a specified directory and compares them against known malware variants to identify malicious or infected files that match known malware patterns. We installed ClamWin on each of the Windows devices and did a sample run on the current directory to show that it operates successfully. This ensures that our devices are monitoring their file systems to identify malicious files and remain secure.' },
         'linux-devices': {
           screenshots: ['ClamAV scan summary and cron job on [[Linux server]]', 'ClamAV scan summary and clamav-daemon status on [[Linux server]]', 'ClamAV cron job and clamav-daemon status on [[Linux server]]', 'ClamAV install, scan summary and cron job on [[Linux workstation]]'],
         },
         'windows-devices': {
-          screenshots: ['Windows Security virus & threat protection on [[Windows server]]', 'Windows Security virus & threat protection on [[Windows server]]', 'Windows Security virus & threat protection on [[Windows workstation]]'],
+          screenshots: ['ClamWin installed and scanning on [[Windows server]]', 'ClamWin installed and scanning on [[Windows server]]', 'ClamWin installed and scanning on [[Windows workstation]]'],
         },
       },
     },

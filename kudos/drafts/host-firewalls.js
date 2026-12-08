@@ -110,7 +110,8 @@ window.INJECT_TYPES.push({
           "heading": "Example Windows Server: {{windows_example}}",
           "text": "[[Name the product or OS feature that implements the firewall, and what the screenshot shows]]",
           "evidence": [
-            "Firewall rules on {{windows_example}}"
+            "Inbound rules on {{windows_example}}",
+            "Outbound rules on {{windows_example}}"
           ]
         }
       ],
