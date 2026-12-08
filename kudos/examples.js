@@ -573,8 +573,8 @@ window.KUDOS_EXAMPLES = {
       vars: { linux_example: '[[Linux server]]', windows_example: '[[Windows server]]' },
       summary: 'Each server’s firewall has been configured to only accept inbound and outbound expected packets as requested.',
       sections: {
-        linux: { screenshots: ['Ubuntu Server Firewall'] },
-        windows: { screenshots: ['AD Server Firewall'] },
+        linux: { text: 'The {{linux_example}} box is configured with an iptables firewall. This firewall restricts both inbound and outbound traffic to only what is necessary for critical business services to function, namely [[inbound ports]] inbound and [[outbound services]] outbound.', screenshots: ['List of firewall rules on {{linux_example}}'] },
+        windows: { text: 'We chose to use Windows Defender Firewall for our Windows servers because it comes integrated with Windows. It is easy to configure inbound/outbound rules using the GUI or PowerShell. This specific server, our {{windows_example}}, explicitly blocks anything that isn’t [[allowed services]].', screenshots: ['Firewall rules on {{windows_example}}'] },
       },
     },
   },

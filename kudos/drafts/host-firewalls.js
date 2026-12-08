@@ -82,10 +82,19 @@ window.INJECT_TYPES.push({
           "id": "hosts",
           "heading": "Security Policy on Each Server",
           "text": "",
-          "perHost": {
-            "filter": "all",
-            "label": "{{host}}:",
-            "text": "- Permits inbound [[protocol / port, from where]]\n- Allows return traffic for [[...]]\n- Allows outbound [[queries this server makes]] and the expected return\n- Denies and logs [[everything else]]"
+          "table": {
+            "columns": [
+              "Service",
+              "Firewall Rule"
+            ],
+            "hostRows": {
+              "filter": "all",
+              "cells": [
+                "{{host}}",
+                "Inbound: Allows [[ports / services, from where]]\nOutbound: Allows [[ports / services]]\nReturn traffic: [[how replies to allowed traffic get back]]"
+              ]
+            },
+            "rows": []
           }
         },
         {
