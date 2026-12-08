@@ -553,7 +553,6 @@ window.KUDOS_EXAMPLES = {
 
   'perimeter-firewall/as-found': {
     example: {
-      status: 'review',
       label: 'Check the playbook before using.',
       vars: { fw1: 'Palo Alto' },
       summary: 'This memo outlines the efforts taken by Team {{team}} to configure the perimeter firewall to only allow expected traffic.',
@@ -568,7 +567,6 @@ window.KUDOS_EXAMPLES = {
 
   'host-firewalls/policy-summary': {
     example: {
-      status: 'good',
       label: 'Check the playbook before using.',
       vars: { linux_example: '[[Linux server]]', windows_example: '[[Windows server]]' },
       summary: 'Each server’s firewall has been configured to only accept inbound and outbound expected packets as requested.',
@@ -581,7 +579,6 @@ window.KUDOS_EXAMPLES = {
 
   'endpoint-protection/open-source': {
     example: {
-      status: 'good',
       label: 'Check the playbook before using.',
       vars: { linux_tool: 'ClamAV', windows_tool: 'Windows Defender' },
       summary: 'This document outlines our decision to use ClamAV and Windows Defender as our chosen Anti-malware and Anti-Virus solution. These tools have been implemented on each of the Linux and Windows devices respectively.',
@@ -600,7 +597,6 @@ window.KUDOS_EXAMPLES = {
 
   'login-banner/banner': {
     example: {
-      status: 'good',
       label: 'Check the playbook before using.',
       summary: 'Thank you for expressing your concern regarding our computer systems’ login banners.\n\nWe have taken steps to correct this shortcoming by modifying login banners on our devices so that when someone logs in to access a device they are informed of our company’s acceptable use and security monitoring actions. Due to the Computer Fraud and Abuse Act, when someone unauthorized accesses one of our devices, they can now be prosecuted for the unauthorized access because they are warned about accessing devices without authorization.',
       sections: {
@@ -615,7 +611,6 @@ window.KUDOS_EXAMPLES = {
 
   'network-infrastructure/l2-decode': {
     example: {
-      status: 'review',
       label: 'Check the playbook before using.',
       vars: { protocol: 'Dynamic Trunk Protocol' },
       summary: 'The packet in question is using layer 2 Dynamic Trunk Protocol for switches to negotiate a trunk link.',
@@ -629,7 +624,6 @@ window.KUDOS_EXAMPLES = {
 
   'network-infrastructure/ha-firewall': {
     example: {
-      status: 'review',
       label: 'Check the playbook before using.',
       vars: { fw: 'Palo Alto' },
       summary: 'Below is a plan outlining the implementation of a second Palo Alto firewall and second VyOS router utilizing HA links to ensure no single point of failure. This plan also covers the implementation of a second internet feed provider.',
@@ -649,7 +643,6 @@ window.KUDOS_EXAMPLES = {
 
   'perimeter-scan/nmap-config': {
     example: {
-      status: 'review',
       label: 'Check the playbook before using.',
       vars: { scanner: 'Kali Linux' },
       summary: 'This document outlines how Nmap can be used to scan the external perimeter of our Network to identify open ports and publicly accessible services.',
@@ -664,7 +657,6 @@ window.KUDOS_EXAMPLES = {
 
   'logging-siem/denied-packets': {
     example: {
-      status: 'good',
       label: 'Check the playbook before using.',
       vars: { fw: 'Palo Alto' },
       summary: 'This memo outlines the implementation of logging dropped packets on our Palo Alto firewall.',
@@ -678,7 +670,6 @@ window.KUDOS_EXAMPLES = {
 
   'network-infrastructure/snmp-v2c': {
     example: {
-      status: 'good',
       label: 'Check the playbook before using.',
       summary: 'We have properly configured SNMP within our network. This document displays our Network hosts with their associated IPs and SNMP Public Community String.',
       sections: {
@@ -690,7 +681,6 @@ window.KUDOS_EXAMPLES = {
 
   'perimeter-scan/external-eval': {
     example: {
-      status: 'good',
       label: 'Check the playbook before using.',
       vars: { tool: 'Nmap' },
       sections: {
@@ -704,7 +694,6 @@ window.KUDOS_EXAMPLES = {
 
   'deploy-service/tftp': {
     example: {
-      status: 'good',
       label: 'Check the playbook before using.',
       vars: { tftp_dir: '/var/lib/tftpboot' },
       summary: 'Team {{team}} has successfully installed a TFTP Server within our existing infrastructure on the [[TFTP server host]]. We have modified the firewall and security policy to allow for file upload and access to this TFTP Server\'s dedicated directory. This TFTP server can now be used to serve OS software updates or other files. The TFTP is only accessible from the internal network.',
@@ -721,7 +710,6 @@ window.KUDOS_EXAMPLES = {
 
   'business-memos/ai': {
     example: {
-      status: 'good',
       label: 'Check the playbook before using.',
       summary: 'This memo discusses how AI technology can be useful in providing Cyber Defense capabilities to an organization.',
       sections: {
