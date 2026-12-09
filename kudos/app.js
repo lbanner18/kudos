@@ -16,6 +16,8 @@
     ['Windows Web Server', 'Windows', '10.0.20.20'],
     ['Windows File Server', 'Windows', '10.0.20.30'],
     ['Windows Workstation', 'Windows', 'DHCP'],
+    ['Perimeter Firewall', 'Network device', '10.0.0.1'],
+    ['Router', 'Network device', '10.0.0.254'],
   ];
   const SNIPPETS = {
     partial: { heading: '', text: 'We were unable to finish {{unfinished_task}} at this time due to the prioritized defense of the ongoing cyber attacks. We will continue working on this and will inform you when the task is complete.' },
