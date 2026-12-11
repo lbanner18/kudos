@@ -91,7 +91,7 @@ window.INJECT_TYPES.push({
       { id: 'a', heading: 'Heading', level: 1, text: 'Body text', evidence: ['Caption idea'] },
       { id: 'b', heading: 'Optional bit', on: false, text: '…' },            // off by default
       { id: 'c', heading: 'A table', text: '',
-        table: { columns: ['Col 1', 'Col 2'], rows: [['a', 'b']] } },
+        table: { columns: ['Col 1', 'Col 2'], rows: [['a', 'b']] } },       // printEmpty: true prints it blank before it's filled
       { id: 'd', heading: 'One row per host', text: '',
         table: { columns: ['Host', 'IP', 'Notes'], rows: [],
                  hostRows: { filter: 'all', cells: ['{{host}}', '{{host_ip}}', ''] } } },

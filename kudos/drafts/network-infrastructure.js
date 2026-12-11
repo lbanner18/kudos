@@ -409,6 +409,7 @@ window.INJECT_TYPES.push({
               "Raw Value (hex or bits)",
               "Meaning"
             ],
+            "printEmpty": true,
             "rows": [
               [
                 "",
@@ -453,7 +454,13 @@ window.INJECT_TYPES.push({
             ]
           },
           "evidence": [
-            "Packet details with every field expanded"
+            "Packet details with every field expanded",
+            "Frame header selected, its bytes highlighted",
+            "LLC / SNAP header selected, its bytes highlighted",
+            "{{protocol}} [[field]] selected, its bytes highlighted",
+            "{{protocol}} [[field]] selected, its bytes highlighted",
+            "{{protocol}} [[field]] selected, its bytes highlighted",
+            "{{protocol}} [[field]] selected, its bytes highlighted"
           ]
         },
         {

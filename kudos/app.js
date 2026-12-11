@@ -113,6 +113,7 @@
     };
     if (def.table) {
       s.table = { columns: clone(def.table.columns), rows: clone(def.table.rows || []) };
+      if (def.table.printEmpty) s.table.printEmpty = true;
       if (def.table.hostRows) {
         s.hostRows = clone(def.table.hostRows);
         const rows = hostRowsFor(def.table.hostRows);
@@ -208,8 +209,10 @@
       for (let i = list.length; i < (owner.expect || 0); i++) out.push({ t: 'slot', n: ++n, hint: owner.captions[i] || '' });
     };
     const md = (text, v) => { const s = subst(text, v); if (s.trim()) out.push({ t: 'md', blocks: parseBlocks(s) }); };
+    // Empty tables don't print, unless the template marks them printEmpty (then the blank rows print as a form to fill).
     const table = (tb, v) => {
-      const rows = tb ? tb.rows.filter(r => r.some(c => String(c || '').trim())) : [];
+      let rows = tb ? tb.rows.filter(r => r.some(c => String(c || '').trim())) : [];
+      if (!rows.length && tb && tb.printEmpty) rows = tb.rows;
       if (!rows.length) return;
       out.push({ t: 'table', columns: tb.columns.map(c => subst(c, v)), rows: rows.map(r => r.map(c => subst(c, v))) });
     };
@@ -255,7 +258,7 @@
       return `<pre>${esc(b.text)}</pre>`;
     }).join('');
   }
-  const tableHtml = (columns, rows) => `<table><tr>${columns.map(c => `<th>${inlineHtml(c)}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(c => `<td>${inlineHtml(c).replace(/\n/g, '<br>')}</td>`).join('')}</tr>`).join('')}</table>`;
+  const tableHtml = (columns, rows) => `<table><tr>${columns.map(c => `<th>${inlineHtml(c)}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(c => `<td>${inlineHtml(c).replace(/\n/g, '<br>') || '&nbsp;'}</td>`).join('')}</tr>`).join('')}</table>`;
   function renderPreview() {
     const vals = values();
     const m = state.meta;
