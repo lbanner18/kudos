@@ -117,5 +117,6 @@ app.js            form, drafts, hosts, tables, evidence, preview, .docx export
 merge.js          Merge drafts: fold teammates' saved drafts into this one
 styles.css
 drafts/*.js       one template file per type (23 types, 132 variants)
+examples/         example images. `*.drawio.png` files open in draw.io for editing; the `.js` beside each is the copy the page loads
 lib/docx.umd.js   docx 8.5.0 (MIT), included locally so the page works offline
 ```

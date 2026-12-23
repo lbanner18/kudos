@@ -70,6 +70,12 @@ async function run() {
       const card = $$('#sectionCards > .card')[v.sections.findIndex(s => s.id === id)];
       const hosts = card.querySelectorAll('details.hostblock').length;
       if (!card.classList.contains('off')) want += e.screenshots.length * (v.sections.find(s => s.id === id).perHost ? hosts : 1);
+      // An image that ships with the example is a real figure, so it fills one of the placeholders.
+      const shipped = (e.images || []).length;
+      if (shipped) {
+        want -= shipped;
+        check(`${key}: "${id}" starts with its image`, card.querySelectorAll('img[src^="data:image/"]').length === shipped, card.querySelectorAll('img').length);
+      }
       const ideas = Array.from(card.querySelectorAll('.suggest button'), b => b.textContent).join(' | ');
       const first = e.screenshots[0].replace(/\{\{\w+\}\}/g, '');
       // A per-host section shows caption ideas per host, so there is nothing to check when the sample has none of its hosts.
