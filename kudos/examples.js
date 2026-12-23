@@ -615,11 +615,11 @@ window.KUDOS_EXAMPLES = {
     example: {
       label: 'Check the playbook before using.',
       vars: { protocol: 'Dynamic Trunk Protocol' },
-      summary: 'The packet in question is using layer 2 Dynamic Trunk Protocol for switches to negotiate a trunk link.',
+      summary: 'The packet in question is using layer 2 Dynamic Trunk Protocol for switches to advertise a trunk link.',
       sections: {
         noip: { text: 'Because this is a layer 2 protocol, it does not have an IP address, which is specific to layer 3.' },
-        what: { text: 'This packet is using a protocol known as Dynamic Trunk Protocol. It is a CISCO protocol that’s used to start a trunk link between two switches.' },
-        decode: { text: 'This protocol has two major parts. The first is the Ethernet header. This header sends to CISCO’s multicast MAC address (01:00:0c:cc:cc:cc) and contains the source router ([[source MAC]]). It also contains the length of the packet.\n\nThe next part is the Dynamic Trunk Protocol (DTP). It contains the version number and the management domain name (blank in this case). After that it has the Trunk Status. This tells the second switch what the current state is (Trunk and ON in this case). It also lists Trunk Type, which is set to 802.1Q for both Operating Type and Administrative Type.\n\nEssentially, it shows that a switch asked across its ports whether that specific link should become an access port or an 802.1Q trunk port.', rows: [
+        what: { text: 'This packet is using a protocol known as Dynamic Trunk Protocol. It is a Cisco protocol that’s used to advertise a trunk link between two switches.' },
+        decode: { text: 'This protocol has three major parts. The first is the Ethernet header. This header sends to Cisco’s multicast MAC address (01:00:0c:cc:cc:cc) and contains the source Cisco device MAC ([[e0:2f:6d:3a:a5:1a]]). It also contains the length of the packet.\n\nThe second is the LLC/SNAP. This contains the information allowing the device to decode the Dynamic Trunk Protocol (DTP) by identifying the type of message that follows and who defined the protocols (in this case, Cisco).\n\nThe next part is the DTP. It contains the version number and the management domain name (blank in this case). After that it has the Trunk Status. This tells the second switch what the current state is (Trunk and ON in this case). It also lists Trunk Type, which is set to 802.1Q for both Operating Type and Administrative Type.\n\nEssentially, it shows that a switch was advertising its trunk port.', rows: [
           ['[[Ethernet (802.3): Destination MAC]]', '[[01:00:0c:cc:cc:cc]]\n[[.... ...1 .... .... .... ....]]\n[[.... ..0. .... .... .... ....]]', 'Destination MAC Address (Cisco Multicast)'],
           ['[[Ethernet (802.3): Source MAC]]', '[[e0:2f:6d:3a:a5:1a]]\n[[.... ...0 .... .... .... ....]]\n[[.... ..0. .... .... .... ....]]', 'Source Device MAC Address'],
           ['[[Ethernet (802.3): Length]]', '[[0x0022 (34)]]', 'Length of 34 indicates 802.3 frame'],
@@ -630,11 +630,12 @@ window.KUDOS_EXAMPLES = {
           ['[[SNAP: PID]]', '[[0x2004]]', 'Indicates that DTP follows. This protocol number is found within Cisco’s list'],
           ['[[DTP: Version]]', '[[0x01]]', 'Indicates DTP Version 1'],
           ['[[DTP: Domain (TLV type 0x0001, length 5)]]', '[[0x00]]', 'An empty VTP domain, indicating no domain is set on the sending switch'],
-          ['[[DTP: Trunk Status (TLV type 0x0002, length 5)]]', '[[0x81]]\n[[1... ....]]\n[[.... .001]]', 'The first bit indicates the port is currently trunking, The final 3 bits indicate the trunk is set to On, or Always Trunk.'],
+          ['[[DTP: Trunk Status (TLV type 0x0002, length 5)]]', '[[0x81]]\n[[1... ....]]\n[[.... .001]]', 'The first bit indicates the port is currently trunking. The final 3 bits indicate the trunk is set to On, or Always Trunk.'],
           ['[[DTP: Trunk Type (TLV type 0x0003, length 5)]]', '[[0xa5]]\n[[101. ....]]\n[[.... .101]]', 'Indicates the trunk is set to the VLAN tagging method 802.1Q for both operating and administrative'],
           ['[[DTP: Sender ID (TLV type 0x0004, length 10)]]', '[[e0:2f:6d:3a:a5:1a]]', 'The MAC address of the source switch port, notice this MAC address is the same as the Source MAC address'],
           ['[[Padding]]', '[[12 bytes of 0x00]]', 'Standard padding to reach the required 64 bytes of an Ethernet frame'],
         ] },
+        unique: { text: 'This segment presents a few unique notes. Firstly, the trunk has the capability to carry every VLAN, making it one of the most valuable links for attackers. The Trunk Status and Type rows provide evidence of this. Further, this segment indicates that despite being set to On, this trunk is continuing to negotiate (see Frame 2). Nonegotiate was likely not set on this device after configuration. This device also broadcasts its configuration, so any device can gain information regarding the trunk mode, tagging method or the Cisco Device MAC. This could potentially be used for device spoofing, which could open the door for VLAN hopping throughout the network. We recommend configuring the devices on each end of the link with switchport nonegotiate, so the devices stop sending DTP, as well as limiting the trunk’s allowed VLANs.' },
       },
     },
   },
