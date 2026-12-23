@@ -165,18 +165,13 @@ window.INJECT_TYPES.push({
         },
         {
           "id": "tcp",
-          "heading": "TCP Command Line",
-          "text": "```\n[[TCP command]]\n```"
-        },
-        {
-          "id": "udp",
-          "heading": "UDP Command Line",
-          "text": "```\n[[UDP command]]\n```"
+          "heading": "Commands to Run",
+          "text": "[[TCP scan of the public addresses]]\n\n```\n[[TCP command]]\n```\n\n[[UDP scan, and how it is kept short]]\n\n```\n[[UDP command]]\n```"
         },
         {
           "id": "options",
           "heading": "Each Option and Token Explained",
-          "text": "[[One row per option or token in both commands, including the target]]",
+          "text": "[[One row per option or token in both commands, including the target. Tie each reason to speed or the firewall, and say what it trades away]]",
           "table": {
             "columns": [
               "Option / Token",
@@ -216,11 +211,6 @@ window.INJECT_TYPES.push({
               ]
             ]
           }
-        },
-        {
-          "id": "fast",
-          "heading": "Efficient and Time-Constrained",
-          "text": "[[How the commands stay within the time limit, and what that trades away]]"
         },
         {
           "id": "proof",
