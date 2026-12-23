@@ -704,8 +704,8 @@ window.KUDOS_EXAMPLES = {
       summary: 'This memo outlines the implementation of logging dropped packets on our Palo Alto firewall.',
       sections: {
         config: { text: 'Firewall logging is configured in each individual Security Policy Rule. This is edited by selecting the Security Policy Rule > Actions > Log at Session End. Currently, the firewall is configured to drop packets that are not explicitly allowed, and due to the security policy rule, when a packet is dropped, the action is logged.', screenshots: ['Logging dropped packet configuration on Palo Alto firewall'] },
-        analysis: { text: 'Within the last 30 minutes we’ve detected an nmap scan of our network coming from the source IP address of [[source IP]]. This is the only significant blockage that we’ve detected in the past 30 minutes.', screenshots: ['Palo Alto firewall logs showing blocked packets'] },
-        extract: { text: 'We’ve attached an output log file containing more details for your inspection.' },
+        analysis: { text: 'Within the last 30 minutes we’ve detected [[an nmap scan]] of our network coming from the source IP address of [[source IP]]. [[This is the only significant blockage that we’ve detected in the past 30 minutes.]]', screenshots: ['Palo Alto firewall logs showing blocked packets'] },
+        extract: { text: 'We’ve attached an output log file ([[file name, TXT or RTF]]) containing more details for your inspection.' },
       },
     },
   },
