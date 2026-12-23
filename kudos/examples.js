@@ -729,10 +729,23 @@ window.KUDOS_EXAMPLES = {
     example: {
       label: 'Check the playbook before using.',
       vars: { tool: 'Nmap' },
+      summary: 'We performed the scan and discovered the services that are observably open or filtered. A majority of our services are filtered and have specific rules for access. These open services are listed below along with their assessments.',
       sections: {
-        tool: { text: 'We used nmap for host discovery because it is the built-in process that systematically iterates through the ports and initiates a relationship to see if it is open. It then records the port and gives us information about the service that is open or closed. This information ranges from protocol to a description of the service.\n\n```\n> nmap -Pn -T4 -sV -iL "devices.txt"   //devices.txt contains a list of all network device IPs\n```\n\nThis screenshot displays the conducted nmap scan from the Kali box with the first result it showed.', screenshots: ['Nmap scan from the Kali box, first result'] },
-        services: {
-          text: 'This table displays each publicly accessible server in our topology, their public IP address, and the open ports/protocol that is used for that service.',
+        tool: { text: 'We used nmap for our port scan because it is a tool included with Kali that systematically iterates through the ports and initiates a relationship to see if it is open. It then records the port and gives us information about the service that is open or closed. This information ranges from protocol to a description of the service.\n\n```\n> nmap -Pn -T4 -sV -iL "devices.txt"   # devices.txt contains a list of all public IPs\n```\n\nThis screenshot displays the conducted nmap scan from the Kali box with the first result it showed.', screenshots: ['Nmap scan from the Kali box, first result'] },
+        services: { text: 'This table displays each publicly accessible server in our topology, their public IP address, and the open ports/protocol that is used for that service.' },
+        udp: { text: '```\n> sudo nmap -Pn -sU -sV -T4 --top-ports 100 -iL "devices.txt"\n```\n\n[[What the UDP scan showed, including open|filtered results and how they were confirmed. If nothing was open, say so]]' },
+        assess: {
+          rows: [
+            ['SSH (22)', 'Common attack vector for remote access', 'Necessary for company business operations (remote access)', 'SSH Hardening (limiting source IPs, disabling root logon)'],
+            ['HTTP/HTTPS (80/443)', 'Potential flaws in web apps (SQL Injection), outdated web software', 'Necessary for customer business use', 'Patching web app flaws, monitoring traffic'],
+            ['Mail ([[insert port if active]])', 'Common attack vector due to Plaintext login information', 'Necessary for company email', 'Requiring encrypted ports, blocking open relay'],
+            ['DNS (53)', 'Can be utilized for Zone Transfers or Amplification Attacks', 'Necessary for customers to look up company public names', 'Limiting zone transfers to our own DNS servers, disabling recursion for outside users'],
+            ['SMB (445)', 'Common attack vector for ransomware', 'Necessary for company business operations (file sharing)', 'Limiting source IPs'],
+            ['SQL Server (1433)', 'Contains high-value targets (Sensitive Information)', 'Necessary for business operations (logins, payments)', 'SQL Server Hardening (limiting logon users and allowed server connections)'],
+            ['WinRM (5985)', 'Common attack vector for remote command execution', 'Necessary for business operations (managing Windows servers)', 'Limiting source IPs'],
+            ['RDP (3389)', 'Common attack vector for remote access', 'Necessary for business operations', 'Limiting source IPs, hardening (requiring password)'],
+            ['Splunk ([[8000/8089 if active]])', '[[Risk]]', '[[Why it stays exposed]]', '[[How the risk is reduced]]'],
+          ],
         },
       },
     },

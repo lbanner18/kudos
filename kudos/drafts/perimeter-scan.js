@@ -302,7 +302,41 @@ window.INJECT_TYPES.push({
         {
           "id": "assess",
           "heading": "Assessment and Recommendations",
-          "text": "[[For each service that does not need to be exposed: what to change. For each that does: why it must stay and how it is protected]]"
+          "text": "[[Services that do not need to be exposed, and what will change. The table covers the ones that stay]]",
+          "table": {
+            "columns": [
+              "Service",
+              "Risk",
+              "Why keep?",
+              "Risk Management"
+            ],
+            "rows": [
+              [
+                "",
+                "",
+                "",
+                ""
+              ],
+              [
+                "",
+                "",
+                "",
+                ""
+              ],
+              [
+                "",
+                "",
+                "",
+                ""
+              ],
+              [
+                "",
+                "",
+                "",
+                ""
+              ]
+            ]
+          }
         }
       ]
     },
