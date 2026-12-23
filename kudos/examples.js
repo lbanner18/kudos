@@ -675,10 +675,10 @@ window.KUDOS_EXAMPLES = {
     example: {
       label: 'Check the playbook before using.',
       vars: { scanner: 'Kali Linux' },
-      summary: 'This document outlines how Nmap can be used to scan the external perimeter of our Network to identify open ports and publicly accessible services.',
+      summary: 'This document outlines how Nmap can be used to scan the external perimeter of our network to identify open ports and publicly accessible services.',
       sections: {
-        scope: { text: 'Welcome to the team! We are excited to help you learn how to use Nmap to identify the services that are exposed on our network\'s external firewall. In order to scan the ‘external perimeter of the firewall’, you will be scanning for all of our public addresses from outside the firewall.\n\nNmap stands for ‘Network Map’ and allows for a clear mapping of the open ports and services running on network devices so that we can determine the current integrity of our network security.' },
-        tcp: { text: 'We would suggest running the following command to scan the external perimeter of all of our public addresses that are essential for business continuity.\n\n```\n> nmap -Pn -sV -T4 {{target}}\n```\n\nAlternatively, you can run the following command to use a text file which lists each public IP address on a separate line to scan all of them.\n\n```\n> nmap -Pn -sV -T4 -iL \'file containing host names\'\n```\n\nTo run the scan for UDP ports, run this command. You may wish to include \'--top-ports 100\' if the scan stalls.\n\n```\n> sudo nmap -Pn -sU -sV -T4 {{target}}\n```' },
+        scope: { text: 'Welcome to the team! We are excited to help you learn how to use Nmap to identify the services that are exposed on our network\'s external firewall. In order to scan the ‘external perimeter of the firewall’, you will be scanning for all of our public addresses from outside the firewall.\n\nNmap stands for ‘Network Mapper’ and allows for a clear mapping of the open ports and services running on network devices so that we can determine the current integrity of our network security.' },
+        tcp: { text: 'We would suggest running the following command to scan the external perimeter of all of our public addresses that are essential for business continuity.\n\n```\n> nmap -Pn -sV -T4 {{target}}\n```\n\nAlternatively, you can run the following command to use a text file which lists each public IP address on a separate line to scan all of them.\n\n```\n> nmap -Pn -sV -T4 -iL \'file containing host names\'\n```\n\nTo run the scan for UDP ports, run this command. You may wish to include \'--top-ports 100\' if the scan is slow.\n\n```\n> sudo nmap -Pn -sU -sV -T4 {{target}}\n```' },
         options: {
           text: 'Below is a table outlining the included flags. These flags help ensure that your Nmap scan is timely and efficient.',
           rows: [
@@ -687,8 +687,8 @@ window.KUDOS_EXAMPLES = {
             ['-sV', 'Displays version of the service that is open', 'Helps us understand further our exposed services'],
             ['-sU', 'Allows you to scan UDP ports', 'To see services running on these ports and ensure they are also secure'],
             ['--top-ports 100 (OPTIONAL)', 'Limits the scan to only the 100 most frequently used ports', 'Reduces bloated scan times, greater efficiency, but possibility to miss unusual services'],
-            ['--host-timeout 10m (OPTIONAL)', 'Limits the time a scan will make at an unresponsive host', 'Reduces bloated scan times, greater efficiency, but no ports for a skipped host will appear'],
-            ['-n (OPTIONAL)', 'Skips reverse DNS lookup, just outputs ports', 'Reduces bloated scan times, greater efficiency, but loses the hostnames'],
+            ['--host-timeout 10m (OPTIONAL)', 'Limits the time a scan will spend on an unresponsive host', 'Reduces bloated scan times, greater efficiency, but no ports for a skipped host will appear'],
+            ['-n (OPTIONAL)', 'Skips reverse DNS lookup', 'Reduces bloated scan times, greater efficiency, but loses the hostnames'],
             ['-iL (OPTIONAL)', 'Reads IPs from a text file to scan', 'Greater efficiency in scanning multiple IPs'],
           ],
         },
