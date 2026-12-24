@@ -31,7 +31,11 @@ function fragment(text) {
     .split('\n').map(s => s.trim()).filter(s => s.length > 20);
   return words.length ? words[0].split(' ').slice(0, 6).join(' ') : '';
 }
-async function exportDocx() { downloads = []; $('#btnExport').click(); await wait(1500); return downloads.length === 1 ? downloads[0].size : 0; }
+async function exportDocx() {
+  downloads = []; $('#btnExport').click(); await wait(1500);
+  const go = $$('.modal button').find(b => b.textContent === 'Export anyway'); if (go) { go.click(); await wait(1500); } // prompts are still unfilled
+  return downloads.length === 1 ? downloads[0].size : 0;
+}
 
 async function run() {
   localStorage.clear(); await boot();
@@ -45,6 +49,9 @@ async function run() {
     const ex = w.KUDOS_EXAMPLES[key].example;
     localStorage.clear(); await boot();
     $('#btnSampleHosts').click(); await settle();
+    // Another inject's default To must not carry over; one the user typed must stay.
+    const custom = keys.indexOf(key) % 2 === 1, toBox = $('[data-meta="to"]');
+    toBox.value = custom ? 'Typed By Hand' : 'LAN Management Team'; toBox.dispatchEvent(new w.Event('input', { bubbles: true }));
     const typeBtn = $$('#typeGrid button').find(b => b.firstChild.textContent === t.name);
     check(`${key}: type shows Example Available`, typeBtn && /Example Available/.test(typeBtn.textContent), typeBtn && typeBtn.textContent);
     typeBtn.click();
@@ -83,6 +90,7 @@ async function run() {
         check(`${key}: "${id}" offers the screenshots as caption ideas`, first.split(/\s+/).filter(x => x.length > 3).every(wd => ideas.includes(wd)), ideas);
     }
     check(`${key}: modal closed after start`, !$('.modal'));
+    check(`${key}: To is ${custom ? 'kept when typed by hand' : 'the template default'}`, toBox.value === (custom ? 'Typed By Hand' : v.to), toBox.value);
     const slots = () => $$('#preview .slot');
     check(`${key}: one "Figure N: ____" placeholder per expected screenshot (${want})`, slots().length === want, [slots().length, want]);
     check(`${key}: placeholders counted in the status bar`, !want || $('#saveStatus').textContent.includes(`${want} screenshot`), $('#saveStatus').textContent);

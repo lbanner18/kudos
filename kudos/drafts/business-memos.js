@@ -322,7 +322,7 @@ window.INJECT_TYPES.push({
       "id": "ai",
       "name": "Role of AI in cyber defense",
       "subject": "Role of AI in Cyber Defense",
-      "to": "IT Director",
+      "to": "CIO",
       "vars": [],
       "summary": "[[One or two sentences: what was requested and what this memo provides]]",
       "sections": [

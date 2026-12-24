@@ -136,7 +136,8 @@
     for (const d of v.vars || []) vars[d.key] = state.vars[d.key] || d.default || '';
     state.vars = vars;
     state.meta.subject = v.subject || t.name;
-    if (v.to && !state.meta.to) state.meta.to = v.to;
+    // Blank, or still another template's default: don't carry the last inject's recipient over. A typed-in To is kept.
+    if (v.to && (!state.meta.to || TYPES.some(x => x.variants.some(y => y.to === state.meta.to)))) state.meta.to = v.to;
     state.summary = v.summary || '';
     state.sections = (v.sections || []).map(makeSection);
     if (v.checklist && !state.checklist.text.trim()) state.checklist.text = v.checklist.map(l => '- ' + l).join('\n'); // the prompt's asks
@@ -489,7 +490,7 @@
       syncInputs(); renderChecklist(); renderVars(); renderSectionCards(); renderTypeGrid(); renderVariants(); changed();
       $('#summaryText').scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
-    if (state.typeId) wrap.append(h('span', { class: 'subtle', text: 'Replaces the summary and sections below. Header, hosts and checklist are kept.' }));
+    if (state.typeId) wrap.append(h('span', { class: 'subtle', text: 'Replaces the summary and sections below, and To unless you typed your own. The rest of the header, hosts and checklist are kept.' }));
     return wrap;
   }
 

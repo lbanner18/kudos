@@ -417,7 +417,7 @@ window.INJECT_TYPES.push({
       "id": "as-found",
       "name": "Firewall policy as found vs. changes made",
       "subject": "Perimeter Firewall Setup and Configuration",
-      "to": "Network Operations Management",
+      "to": "CISO",
       "vars": [
         {
           "key": "fw1",

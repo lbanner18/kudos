@@ -345,7 +345,7 @@ window.INJECT_TYPES.push({
       "name": "Log denied firewall packets + analyze the last 30 minutes",
       "description": "The firewall settings that log denied packets, a recent log extract attached to the memo as TXT or RTF, and an analysis of whether it shows reconnaissance or intrusion attempts. Include both the extract and the analysis, and practice the log export ahead of time.",
       "subject": "Logging Denied Firewall Packets",
-      "to": "IT Support",
+      "to": "CISO",
       "vars": [
         {
           "key": "fw",

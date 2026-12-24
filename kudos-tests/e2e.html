@@ -135,6 +135,7 @@ async function run() {
   // Export still works on the merged draft.
   downloads = [];
   click($('#btnExport')); await wait(1500);
+  const go = Array.from(d.querySelectorAll('.modal button')).find(b => b.textContent === 'Export anyway'); if (go) { click(go); await wait(1500); }
   check('docx export after merging', downloads.length === 1 && downloads[0].size > 5000, downloads.map(b => b.size));
   // Screenshots live in the draft as base64; time a merge carrying ~20 MB of them.
   const big = JSON.parse(JSON.stringify(stored()));
