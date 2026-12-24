@@ -3,7 +3,7 @@
 <title>Kudos examples check</title>
 <iframe id="f" style="width:1400px;height:900px"></iframe>
 <script>
-// Opens each example in examples.js (or ?v=type/variant,...), starts a draft from it, and checks it renders and exports.
+// Opens each example in presets.js (or ?v=type/variant,...), starts a draft from it, and checks it renders and exports.
 const KUDOS = '/index.html';
 const results = [];
 const check = (name, ok, detail) => (results.push({ name, ok: !!ok, detail: ok ? undefined : detail }), !!ok);

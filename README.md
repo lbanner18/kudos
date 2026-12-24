@@ -60,14 +60,6 @@ To split one inject across teammates, pass drafts around through a shared folder
 Teammates must start from the shared draft with **Load draft**, not a draft of their own, so their sections match up. Each draft keeps a short history of fingerprints of each part (`seen` in the `.json`) so a merge can tell which version is newer.
 
 
-## Examples
-
-`examples.js` adds sample answers to variants without touching `drafts/`. Each one is a team submission, transcribed as written and sanitized (some with obvious typos fixed). Types and variants that have one show an **Example Available** badge in the picker. Pick the variant and click **View example** to read it. Check the team playbook for notes on an example before using it. **Start from this example** loads it as the draft, and sections the example doesn't fill keep their `[[prompt]]`. Each screenshot the team included shows in the draft as a blank **Figure N: ________** with space below it (counted as "screenshots to add" in the status bar) until you add your own; the on-screen gap says what it should show.
-
-Entries are keyed `typeId/variantId`. A section can have `text`, `rows` for its table (plus `columns` if the team's differ), `on: true` to turn on an off-by-default section, `screenshots` (descriptions of the figures the team included, shown in the example and offered as caption ideas; never the images), and an optional `why` note. `vars` on the example fills the variant's `{{vars}}`. This repo is public: never put real IPs, usernames, passwords or screenshots in an example.
-
-Set `status` on an example to show its review state next to **Example Available** on the variant (the type only shows **Example Available**): `'good'` → **Good** (scored well; still check the playbook), `'review'` → **Needs Review**, `'incomplete'` → **Incomplete** (a section is still an unfilled template prompt), `'outdated'` → **Outdated** (needs updating for the current competition).
-
 ## Text formatting
 
 In any text box: blank line = new paragraph, `- ` bullets, `1. ` numbered steps, `### ` small heading, `[[prompt]]` text still to be written (highlighted), triple-backtick fences for commands/code, `**bold**`, `` `inline code` ``.
@@ -112,6 +104,18 @@ window.INJECT_TYPES.push({
 Host filters are `all`, `linux`, `windows`, or `other`.
 
 If a file declares top-level `const`s (e.g. a long script reused in several sections), wrap the file in `(() => { … })();` so it can't clash with other draft files.
+
+## Files
+
+```
+index.html        page + list of draft <script> tags
+app.js            form, drafts, hosts, tables, evidence, preview, .docx export
+merge.js          Merge drafts: fold teammates' saved drafts into this one
+styles.css
+drafts/*.js       one template file per type (23 types, 132 variants)
+assets/           images. `*.drawio.png` files open in draw.io for editing; the `.js` beside each is the copy the page loads
+lib/docx.umd.js   docx 8.5.0 (MIT), included locally so the page works offline
+```
 
 ## Credit
 

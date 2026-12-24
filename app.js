@@ -423,7 +423,7 @@
     panel.append(useButton(() => applyVariant(t, t.variants.find(v => v.id === chosen)), 'Use this draft'));
   }
 
-  // ---------- examples (examples.js) ----------
+  // ---------- examples (presets.js) ----------
   // Review status of an example, shown on its variant only (the type just says "Example Available").
   const EX_STATUS = { good: 'Good', review: 'Needs Review', incomplete: 'Incomplete', outdated: 'Outdated' };
   const exampleBadges = g => !g ? [] : [h('em', { class: 'badge demo', text: 'Example Available' }),
@@ -464,7 +464,7 @@
         if (e.rows) s.table = { columns: clone(exCols(s, e)), rows: clone(e.rows) };
         if (e.on) s.on = true;
         if (e.screenshots) Object.assign(s.perHost || s, { captions: e.screenshots.slice(), expect: e.screenshots.length });
-        // Example images (examples/*.js data URLs) start as real figures in the section.
+        // Example images (assets/*.js data URLs) start as real figures in the section.
         (e.images || []).forEach(im => EX_IMG[im.src] && s.evidence.push({ id: uid(), type: 'image', caption: im.caption || '', data: EX_IMG[im.src], w: im.w, h: im.h }));
       });
       close();

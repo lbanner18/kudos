@@ -21,7 +21,7 @@ Run it the same way; `?v=type/variant,type/variant` checks only those.
 
 ## Examples check
 
-`examples.html` opens every example in `examples.js`: the type and variant show **Example Available**, the pop-up shows
+`presets.html` opens every example in `presets.js`: the type and variant show **Example Available**, the pop-up shows
 the label and its tables, **Start from this example** puts the example text into the preview, and `.docx` export works.
 Run it the same way; `?v=type/variant,...` checks only those.
 
