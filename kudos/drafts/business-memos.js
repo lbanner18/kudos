@@ -349,24 +349,24 @@ window.INJECT_TYPES.push({
           "id": "staff",
           "heading": "Reducing Team Size",
           "level": 2,
-          "text": "[[Could AI reduce the number of team members needed? Be realistic]]"
+          "text": "[[Could AI reduce the number of team members needed? Which tasks could it take over, and which still need a person]]"
         },
         {
           "id": "productivity",
           "heading": "Team Productivity",
           "level": 2,
-          "text": "[[Write this section: Team Productivity]]"
+          "text": "[[Which tasks AI makes faster for each team member, with an example from today]]"
         },
         {
           "id": "analysis",
           "heading": "Timely Analysis of Event Data and Machine State",
           "level": 2,
-          "text": "[[Write this section: Timely Analysis of Event Data and Machine State]]"
+          "text": "[[How AI helps with logs, alerts and checking the state of machines, what data it is given, and who confirms the result]]"
         },
         {
           "id": "limits",
           "heading": "Limits and Risks",
-          "text": "[[Write this section: Limits and Risks]]"
+          "text": "[[Mistakes, sensitive data sent to outside AI tools, cost, competition rules, and who reviews the output]]"
         },
         {
           "id": "next",
