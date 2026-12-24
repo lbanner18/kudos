@@ -4,7 +4,7 @@
 <iframe id="f" style="width:1400px;height:900px"></iframe>
 <script>
 // Applies each variant listed in ?v=type/variant,type/variant (default: all) and checks it renders and exports.
-const KUDOS = '/kudos/index.html';
+const KUDOS = '/index.html';
 const results = [];
 const check = (name, ok, detail) => results.push({ name, ok: !!ok, detail: ok ? undefined : detail });
 const wait = ms => new Promise(r => setTimeout(r, ms));

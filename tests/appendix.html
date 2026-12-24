@@ -4,7 +4,7 @@
 <iframe id="f" style="width:1400px;height:900px"></iframe>
 <script>
 // Adds a body section and an appendix, checks the appendix prints after the sign-off, and that the Appendix tick moves a section.
-const KUDOS = '/kudos/index.html';
+const KUDOS = '/index.html';
 const results = [];
 const check = (name, ok, detail) => (results.push({ name, ok: !!ok, detail: ok ? undefined : detail }), !!ok);
 const wait = ms => new Promise(r => setTimeout(r, ms));

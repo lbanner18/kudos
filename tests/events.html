@@ -5,7 +5,7 @@
 <script>
 // Checks the past-event section at the top of the type picker: one card per tagged variant, in inject order,
 // clicking a card selects that type and variant, the badge shows on both, and search filters the section.
-const KUDOS = '/kudos/index.html';
+const KUDOS = '/index.html';
 const results = [];
 const check = (name, ok, detail) => (results.push({ name, ok: !!ok, detail: ok ? undefined : detail }), !!ok);
 const wait = ms => new Promise(r => setTimeout(r, ms));

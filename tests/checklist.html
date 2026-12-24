@@ -4,7 +4,7 @@
 <iframe id="f" style="width:1400px;height:900px"></iframe>
 <script>
 // Inject requirements vs section headings: unmatched, unticked lines are flagged and warned about before export.
-const KUDOS = '/kudos/index.html';
+const KUDOS = '/index.html';
 const results = [];
 const check = (name, ok, detail) => (results.push({ name, ok: !!ok, detail: ok ? undefined : detail }), !!ok);
 const wait = ms => new Promise(r => setTimeout(r, ms));
