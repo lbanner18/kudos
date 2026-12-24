@@ -8,7 +8,7 @@ Pick the type and a variant, and the page lays out a **template**: the sections,
 
 ## Getting started
 
-Download or clone this repo and open `index.html` in a browser. There is nothing to install or build, and it works offline.
+Download or clone the repo and open `index.html` in this folder with a browser. There is nothing to install or build, and it works offline.
 
 ## Using it
 
